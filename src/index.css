@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Dynamic Color Palette - Modern & Premium */
+  --color-primary: #6c5ce7;
+  --color-primary-light: #8e7dfa;
+  --color-primary-dark: #4b3ac4;
+  --color-secondary: #00cec9;
+  --color-accent: #fab1a0;
+  
+  --color-success: #00b894;
+  --color-success-light: #55efc4;
+  --color-warning: #fdcb6e;
+  --color-danger: #ff7675;
+  --color-danger-dark: #d63031;
+
+  --color-bg-light: #f8f9fa;
+  --color-surface-light: #ffffff;
+  --color-text-dark: #2d3436;
+  --color-text-muted: #636e72;
+
+  --color-bg-dark: #1e1e24;
+  --color-surface-dark: #2b2b36;
+  --color-text-light: #f5f6fa;
+  --color-text-muted-dark: #b2bec3;
+
+  --color-border-light: #dfe6e9;
+  --color-border-dark: #4a4a5a;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 30px rgba(0,0,0,0.12);
+  --shadow-primary: 0 8px 24px rgba(108, 92, 231, 0.3);
+
+  /* Radius */
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-round: 999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Light Theme as Base */
+body {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reset / Box Sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+/* Micro-animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: 1200px; /* Modified for desktop scaling */
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--color-bg-light);
+}
+@media (min-width: 768px) {
+  .container {
+    margin: 20px auto;
+    min-height: calc(100vh - 40px);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background-color: var(--color-surface-light);
+    box-shadow: var(--shadow-lg); 
+  }
+}
+
+.page-wrapper {
+  padding: 32px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Base Inputs & Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  outline: none;
+}
